@@ -8,12 +8,13 @@
 import Testing
 @testable import MyMoneyControl2
 
-struct MyMoneyControl2Tests {
-
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-        // Swift Testing Documentation
-        // https://developer.apple.com/documentation/testing
-    }
-
+@Test func exampleCalculation() async throws {
+    let budget = BudgetData(
+        salary: 1000, food: 200, transport: 100,
+        studies: 50, entertainment: 50, services: 100,
+        others: 50, savingGoal: 200
+    )
+    let calc = await BudgetCalculator()
+    #expect(calc.totalExpenses(data: budget) == 550)
+    #expect(calc.remainingBalance(data: budget) == 450)
 }
